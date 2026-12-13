@@ -2,8 +2,18 @@
 """从二维密度结果导出闭合厚片 STL；相邻实心单元共用表面顶点。"""
 import argparse
 from pathlib import Path
+import sys
 import numpy as np
 import trimesh
+
+
+def _utf8_console() -> None:
+    """避免 Windows cp1252 控制台在输出中文时崩溃。"""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
 
 
 def voxel_surface(solid, pitch, thickness):
@@ -40,6 +50,7 @@ def voxel_surface(solid, pitch, thickness):
 
 
 def main():
+    _utf8_console()
     ap = argparse.ArgumentParser(description="LZH-TOS density-to-STL exporter")
     ap.add_argument("density", type=Path, nargs="?", default=Path("results/demo/density.npy"))
     ap.add_argument("--threshold", type=float, default=.5)

@@ -15,6 +15,15 @@ sys.path.insert(0, str(ROOT))
 from lzh_tos import CoupledOptimizer, TopologyProblem
 
 
+def _utf8_console() -> None:
+    """避免 Windows cp1252 控制台在输出中文时崩溃。"""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def _run(problem, ws, wt, iterations, volume, radius):
     return CoupledOptimizer(
         problem,
@@ -28,6 +37,7 @@ def _run(problem, ws, wt, iterations, volume, radius):
 
 
 def main():
+    _utf8_console()
     out = ROOT / "results" / "benchmark"
     out.mkdir(parents=True, exist_ok=True)
     problem = TopologyProblem.cantilever_hot(nx=24, ny=14, multi_load=True)

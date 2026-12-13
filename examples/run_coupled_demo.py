@@ -28,7 +28,17 @@ sys.path.insert(0, str(ROOT))
 from lzh_tos import CoupledOptimizer, TopologyProblem
 
 
+def _utf8_console() -> None:
+    """Windows 精简控制台默认 cp1252，中文输出会抛 UnicodeEncodeError。"""
+    for stream in (sys.stdout, sys.stderr):
+        try:
+            stream.reconfigure(encoding="utf-8", errors="replace")
+        except (AttributeError, ValueError):
+            pass
+
+
 def main() -> None:
+    _utf8_console()
     ap = argparse.ArgumentParser(description="智构热拓扑联合优化演示")
     ap.add_argument("--nx", type=int, default=32)
     ap.add_argument("--ny", type=int, default=18)
