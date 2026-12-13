@@ -61,6 +61,10 @@ def main():
         }
         results.append(entry)
         np.save(out / f"{name}_density.npy", result.density.astype(np.float32))
+        with (out / f"{name}_history.csv").open("w", newline="", encoding="utf-8-sig") as f:
+            writer = csv.DictWriter(f, fieldnames=result.history[0].keys())
+            writer.writeheader()
+            writer.writerows(result.history)
         print(json.dumps(entry, ensure_ascii=False))
     (out / "summary.json").write_text(json.dumps({"settings": settings, "runs": results}, ensure_ascii=False, indent=2), encoding="utf-8")
     with (out / "summary.csv").open("w", newline="", encoding="utf-8-sig") as f:

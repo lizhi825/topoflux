@@ -17,7 +17,7 @@
       "thermal_objective": 0.2004988493576545,
       "temperature_max": 0.5643320124308345,
       "gray_fraction": 0.3063767094066844,
-      "elapsed_s": 0.11319190007634461
+      "elapsed_s": 0.11740809981711209
     },
     {
       "case": "thermal_only",
@@ -29,7 +29,7 @@
       "thermal_objective": 0.13880273226761664,
       "temperature_max": 0.2078026640087911,
       "gray_fraction": 0.3950994606099572,
-      "elapsed_s": 0.1200294999871403
+      "elapsed_s": 0.10635309992358088
     },
     {
       "case": "joint_55_45",
@@ -41,7 +41,7 @@
       "thermal_objective": 0.15469447132201425,
       "temperature_max": 0.34442641002613733,
       "gray_fraction": 0.3698239431497844,
-      "elapsed_s": 0.12236619996838272
+      "elapsed_s": 0.1096150001976639
     }
   ]
 }

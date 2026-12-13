@@ -1,5 +1,7 @@
 # LZH-TOS 算法与逆向分析笔记
 
+<p align="left"><img src="../assets/topoflux-logo/topoflux-logo.svg" alt="TopoFlux" width="220"></p>
+
 ## 1. 两个输入项目的技术路线
 
 ### 结构拓扑求解器

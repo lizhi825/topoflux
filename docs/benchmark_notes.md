@@ -1,5 +1,11 @@
 # LZH-TOS v0.1.0 等预算基准记录
 
+<p align="left"><img src="../assets/topoflux-logo/topoflux-logo.svg" alt="TopoFlux" width="220"></p>
+
+![等预算三方案密度场](images/benchmark_cases.png)
+
+![收敛历史](images/convergence.png)
+
 ## 设置
 
 演示悬臂网格 24×14，双载荷、双热源，设计体积分数 0.35，滤波半径 2，惩罚指数 1→3，Heaviside 参数 1→8。三种目标组合各运行 18 轮。所有数据均为相对单位。

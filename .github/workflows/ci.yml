@@ -27,6 +27,8 @@ jobs:
           python -m pip install numpy scipy matplotlib trimesh
       - name: Numerical checks (sensitivities, volume, masks)
         run: python tests/run_checks.py
+      - name: Documentation image references
+        run: python tests/check_docs.py
       - name: Smoke optimization run
         run: python examples/run_coupled_demo.py --nx 16 --ny 10 --iterations 8 --out results/ci-smoke
       - name: Watertight mesh export

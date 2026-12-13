@@ -23,15 +23,30 @@ class LzhTosApp(tk.Tk):
         self.minsize(880, 600)
         self.result = None
         self.problem = None
+        self.brand_dir = Path(__file__).resolve().parents[1] / "assets" / "topoflux-logo"
+        self._brand_image = None
+        self._icon_image = None
+        self._apply_window_icon()
         self._build()
+
+    def _apply_window_icon(self):
+        for name in ("topoflux-tile-512.png", "topoflux-icon-512.png"):
+            path = self.brand_dir / name
+            if not path.exists():
+                continue
+            try:
+                self._icon_image = tk.PhotoImage(file=str(path))
+                self.iconphoto(True, self._icon_image)
+                return
+            except tk.TclError:
+                continue
 
     def _build(self):
         self.columnconfigure(1, weight=1); self.rowconfigure(0, weight=1)
         panel = ttk.Frame(self, padding=14); panel.grid(row=0, column=0, sticky="ns")
         view = ttk.Frame(self, padding=12); view.grid(row=0, column=1, sticky="nsew")
         view.columnconfigure(0, weight=1); view.rowconfigure(1, weight=1)
-        brand_dir = Path(__file__).resolve().parents[1] / "assets" / "topoflux-logo"
-        self._brand_image = None
+        brand_dir = self.brand_dir
         logo_path = brand_dir / "topoflux-logo.png"
         if logo_path.exists():
             try:

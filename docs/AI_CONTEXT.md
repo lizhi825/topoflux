@@ -8,6 +8,7 @@ TopoFlux | LZH-TOS（智构热拓扑）是 Python 3.10+ 二维有限元拓扑优
 
 ## 快速读取顺序
 
+0. `assets/brand/BRAND.md`：品牌、配色与 Logo 变体；界面/图表改动时遵守。
 1. `AGENTS.md`：合作规则和数值不变量。
 2. `README.md`：依赖、命令、用户接口。
 3. `project_map.json`：机器可解析的目录、组件、输入输出和检查项。
@@ -75,12 +76,14 @@ OptimizationResult: density, temperature, displacement, history, metrics
 
 ```powershell
 python tests/run_checks.py
+python tests/check_docs.py
 python examples/run_coupled_demo.py --nx 16 --ny 10 --iterations 8 --out results/smoke
 python examples/benchmark.py
+python examples/make_figures.py
 python examples/export_mesh.py results/benchmark/joint_55_45_density.npy --out results/benchmark/joint_preview.stl
 ```
 
-`tests/run_checks.py` 用标准库 `unittest`，不要求 pytest。当前覆盖：结构和热灵敏度中心有限差分、投影体积、固定实体/空域、有限/有界解和小网格多场计算。
+`tests/run_checks.py` 用标准库 `unittest`，不要求 pytest。当前覆盖：结构和热灵敏度中心有限差分、投影体积、固定实体/空域、有限/有界解和小网格多场计算。`tests/check_docs.py` 校验 `project_map.json` 可解析且文档内所有本地图片引用存在——新增插图必须让它保持通过。
 
 ## AI 编辑注意事项
 
