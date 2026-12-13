@@ -1,4 +1,4 @@
-# LZH-TOS｜智构热拓扑联合优化
+# TopoFlux | LZH-TOS — 智构热拓扑联合优化
 
 **TopoFlux | LZH-TOS** 是面向结构散热构件的 Python 拓扑优化工具。TopoFlux 为品牌标识，LZH-TOS 为求解器名称；结构和温度方程共享一个密度场，在同一体积分数下联合改进承载柔度和热响应。
 
