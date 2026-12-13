@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "project": {
+    "name": "LZH-TOS",
+    "display_name": "智构热拓扑联合优化",
+    "version": "0.1.0",
+    "brand": "TopoFlux",
+    "solver_brand": "LZH-TOS",
+    "language": "python",
+    "python_requires": ">=3.10",
+    "license": "MIT",
+    "summary": "Two-dimensional coupled structural and thermal topology optimization with a shared material-density field."
+  },
+  "brand_assets": {
+    "directory": "assets/topoflux-logo/",
+    "palette": {"ink": "#0E1116", "blue": "#2F6FDE", "violet": "#8B5FD6", "orange": "#FF6A3D", "white": "#F5F7FA"},
+    "usage_guide": "assets/brand/BRAND.md"
+  },
+  "ai_entrypoints": [
+    "AGENTS.md",
+    "docs/AI_CONTEXT.md",
+    "README.md",
+    "project_map.json"
+  ],
+  "architecture": {
+    "domain": "2D quadrilateral finite elements",
+    "structural_element": "4-node plane-stress element, 8 displacement DOFs",
+    "thermal_element": "4-node scalar conduction element",
+    "design_variable": "one element density in [0, 1] for each design cell",
+    "optimizer": "SIMP + density filter + Heaviside projection + OC volume multiplier",
+    "coupling": "one shared density field, normalized weighted compliance and heat-source-weighted temperature",
+    "thermal_boundary_model": "fixed-temperature cold nodes and neighbor-exposure convection proxy"
+  },
+  "core_api": {
+    "TopologyProblem": "lzh_tos.core.TopologyProblem",
+    "demo_problem_factory": "TopologyProblem.cantilever_hot(nx, ny, multi_load=True, support_width=2)",
+    "optimizer": "lzh_tos.core.CoupledOptimizer",
+    "result": "lzh_tos.core.OptimizationResult",
+    "package_exports": ["TopologyProblem", "CoupledOptimizer", "OptimizationResult", "optimize_cantilever"]
+  },
+  "files": {
+    "lzh_tos/core.py": "Finite-element assembly, density filtering/projection, sensitivity calculation, coupled optimizer.",
+    "lzh_tos/gui.py": "TopoFlux-branded Tkinter GUI, logo, density/temperature plots and result export.",
+    "assets/topoflux-logo/": "User-supplied official TopoFlux logos, SVG marks, PNG icons and tiles.",
+    "assets/brand/BRAND.md": "Brand palette, logo variants and project naming rules.",
+    "AGENTS.md": "AI agent operating guide, numerical invariants and verification commands.",
+    "docs/AI_CONTEXT.md": "AI-focused architecture, API and data contract reference.",
+    "run_gui.py": "GUI launcher.",
+    "start_lzh_tos.bat": "Windows launcher with dependency check.",
+    "examples/run_coupled_demo.py": "CLI demo and output generation.",
+    "examples/benchmark.py": "Equal-grid/equal-budget structural-only, thermal-only and joint comparison; binary validation.",
+    "examples/export_mesh.py": "Threshold a 2-D density field and export a closed watertight extruded STL.",
+    "tests/run_checks.py": "Standard-library unittest aggregator; does not need pytest.",
+    "tests/test_core.py": "Small-run, masks and projected-volume checks.",
+    "tests/test_sensitivities.py": "Central finite-difference structural and thermal gradient checks.",
+    "docs/AI_CONTEXT.md": "AI coding-agent architecture, interfaces, invariants and verification instructions.",
+    "docs/algorithm.md": "Algorithm design and computational trade-offs.",
+    "docs/source_review.md": "Algorithm and engineering review of user-provided material.",
+    "docs/benchmark_notes.md": "Current equal-budget metrics, units, limitations and reproduction notes."
+  },
+  "commands": {
+    "install": "python -m pip install numpy scipy matplotlib trimesh",
+    "test": "python tests/run_checks.py",
+    "demo": "python examples/run_coupled_demo.py --nx 16 --ny 10 --iterations 8 --out results/smoke",
+    "benchmark": "python examples/benchmark.py",
+    "gui": "python run_gui.py",
+    "mesh": "python examples/export_mesh.py results/benchmark/joint_55_45_density.npy --out results/benchmark/joint_preview.stl"
+  },
+  "data_contract": {
+    "design_mask": "bool[nx, ny], true cells optimized",
+    "solid_mask": "bool[nx, ny], fixed density=1 and outside design volume denominator",
+    "void_mask": "bool[nx, ny], fixed density=0 and outside design volume denominator",
+    "loads": "float[2*(nx+1)*(ny+1), n_cases]",
+    "heat_source": "non-negative float[nx, ny]",
+    "density": "float[nx, ny], design-cell projected material density",
+    "temperature": "float[nx+1, ny+1], relative temperature field; cold nodes are zero",
+    "displacement": "float[2*(nx+1)*(ny+1), n_cases]",
+    "volume_constraint": "mean projected density on design_mask, target volume_fraction"
+  },
+  "verification": {
+    "test_runner": "python tests/run_checks.py",
+    "sensitivity_method": "central finite differences",
+    "volume_tolerance": 0.000002,
+    "mesh_validation": "Trimesh watertight check",
+    "note": "All objective values are relative demonstration-model quantities, not calibrated engineering units."
+  },
+  "contribution_rules": [
+    "Keep LZH-TOS as the project brand.",
+    "Keep generated artifacts under results/.",
+    "Run tests after changes to finite-element assembly or sensitivities.",
+    "Run the benchmark and update its notes after optimizer or objective changes.",
+    "Re-evaluate thresholded/binary geometry separately from continuous density fields.",
+    "Add new architecture notes here and to docs/AI_CONTEXT.md."
+  ]
+}

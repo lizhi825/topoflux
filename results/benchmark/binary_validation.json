@@ -1,0 +1,40 @@
+[
+  {
+    "case": "initial_uniform",
+    "threshold": 0.5,
+    "binary_volume_fraction": 0.35000000000000003,
+    "binary_compliance": 60.041534927443614,
+    "binary_thermal_objective": 0.2297586238666105,
+    "binary_temperature_max": 0.32581564420072423
+  },
+  {
+    "case": "structure_only",
+    "threshold": 0.5,
+    "binary_volume_fraction": 0.3787878787878788,
+    "binary_compliance": 19.520133526612415,
+    "binary_thermal_objective": 0.19524057620182184,
+    "binary_temperature_max": 0.5889076994764987,
+    "compliance_change_vs_initial_pct": -67.48894985745908,
+    "thermal_change_vs_initial_pct": -15.023613513993094
+  },
+  {
+    "case": "thermal_only",
+    "threshold": 0.5,
+    "binary_volume_fraction": 0.3560606060606061,
+    "binary_compliance": 348575.83471414493,
+    "binary_thermal_objective": 0.13637505969648636,
+    "binary_temperature_max": 0.22093481582671284,
+    "compliance_change_vs_initial_pct": 580457.8340649965,
+    "thermal_change_vs_initial_pct": -40.64420416460156
+  },
+  {
+    "case": "joint_55_45",
+    "threshold": 0.5,
+    "binary_volume_fraction": 0.39015151515151514,
+    "binary_compliance": 24.606648797260775,
+    "binary_thermal_objective": 0.15064560344664715,
+    "binary_temperature_max": 0.4416132759685631,
+    "compliance_change_vs_initial_pct": -59.01728890342935,
+    "thermal_change_vs_initial_pct": -34.433101612714
+  }
+]

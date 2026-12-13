@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+build/
+dist/
+*.egg-info/
+results/*
+!results/benchmark/
+!results/benchmark/*.json
+!results/benchmark/*.csv
+!results/benchmark/*density.npy
+!results/benchmark/*.stl
+!results/smoke-final/
+!results/smoke-final/*.json
+!results/smoke-final/*.csv
+!results/smoke-final/*.npy
+!results/smoke-final/*.png

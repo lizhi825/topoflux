@@ -1,0 +1,47 @@
+{
+  "settings": {
+    "nx": 24,
+    "ny": 14,
+    "volume_fraction": 0.35,
+    "filter_radius": 2.0,
+    "iterations": 18
+  },
+  "runs": [
+    {
+      "case": "structure_only",
+      "structural_weight": 1.0,
+      "thermal_weight": 0.0,
+      "iterations": 18.0,
+      "volume_fraction": 0.34999999999998443,
+      "compliance": 25.261548516084275,
+      "thermal_objective": 0.2004988493576545,
+      "temperature_max": 0.5643320124308345,
+      "gray_fraction": 0.3063767094066844,
+      "elapsed_s": 0.11319190007634461
+    },
+    {
+      "case": "thermal_only",
+      "structural_weight": 0.0,
+      "thermal_weight": 1.0,
+      "iterations": 18.0,
+      "volume_fraction": 0.3500000000000026,
+      "compliance": 1401.3335474771375,
+      "thermal_objective": 0.13880273226761664,
+      "temperature_max": 0.2078026640087911,
+      "gray_fraction": 0.3950994606099572,
+      "elapsed_s": 0.1200294999871403
+    },
+    {
+      "case": "joint_55_45",
+      "structural_weight": 0.55,
+      "thermal_weight": 0.45,
+      "iterations": 18.0,
+      "volume_fraction": 0.3500000000000176,
+      "compliance": 33.02739993092696,
+      "thermal_objective": 0.15469447132201425,
+      "temperature_max": 0.34442641002613733,
+      "gray_fraction": 0.3698239431497844,
+      "elapsed_s": 0.12236619996838272
+    }
+  ]
+}
